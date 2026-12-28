@@ -12,7 +12,7 @@ if command -v gradle >/dev/null 2>&1; then
   fi
 fi
 
-GRADLE_HOME_BASE="${GRADLE_USER_HOME:-${HOME}/.gradle}/cinema-tv-bootstrap"
+GRADLE_HOME_BASE="${GRADLE_USER_HOME:-${HOME}/.gradle}/chesssolver-bootstrap"
 GRADLE_HOME_DIR="${GRADLE_HOME_BASE}/gradle-${GRADLE_VERSION}"
 GRADLE_ZIP="${GRADLE_HOME_BASE}/gradle-${GRADLE_VERSION}-bin.zip"
 mkdir -p "${GRADLE_HOME_BASE}"

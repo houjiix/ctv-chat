@@ -7,7 +7,7 @@ if errorlevel 1 goto bootstrap
 for /f "tokens=2" %%V in ('gradle --version ^| findstr /B /C:"Gradle "') do set INSTALLED_VERSION=%%V
 if "%INSTALLED_VERSION%"=="%GRADLE_VERSION%" goto use_system
 :bootstrap
-set GRADLE_HOME_BASE=%USERPROFILE%\.gradle\cinema-tv-bootstrap
+set GRADLE_HOME_BASE=%USERPROFILE%\.gradle\chesssolver-bootstrap
 set GRADLE_HOME_DIR=%GRADLE_HOME_BASE%\gradle-%GRADLE_VERSION%
 set GRADLE_ZIP=%GRADLE_HOME_BASE%\gradle-%GRADLE_VERSION%-bin.zip
 if exist "%GRADLE_HOME_DIR%\bin\gradle.bat" goto run_gradle

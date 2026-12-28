@@ -1,4 +1,3 @@
-
 plugins {
     id("com.android.application")
     id("org.jetbrains.kotlin.android")
@@ -7,18 +6,17 @@ plugins {
 }
 
 android {
-    namespace = "com.cinematv.app"
+    namespace = "com.chesssolver.app"
     compileSdk = 36
 
     defaultConfig {
-        applicationId = "com.cinematv.app"
+        applicationId = "com.chesssolver.app"
         minSdk = 26
         targetSdk = 36
         versionCode = 1
         versionName = "1.0.0"
 
-        testInstrumentationRunner =
-            "androidx.test.runner.AndroidJUnitRunner"
+        testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
 
         vectorDrawables.useSupportLibrary = true
     }
@@ -33,9 +31,7 @@ android {
             isMinifyEnabled = true
 
             proguardFiles(
-                getDefaultProguardFile(
-                    "proguard-android-optimize.txt"
-                ),
+                getDefaultProguardFile("proguard-android-optimize.txt"),
                 "proguard-rules.pro"
             )
         }
@@ -52,17 +48,13 @@ android {
     }
 
     packaging {
-        resources.excludes +=
-            "/META-INF/{AL2.0,LGPL2.1}"
+        resources.excludes += "/META-INF/{AL2.0,LGPL2.1}"
     }
 }
 
-// Kotlin 2.x compiler configuration
 kotlin {
     compilerOptions {
-        jvmTarget.set(
-            org.jetbrains.kotlin.gradle.dsl.JvmTarget.JVM_17
-        )
+        jvmTarget.set(org.jetbrains.kotlin.gradle.dsl.JvmTarget.JVM_17)
     }
 }
 
@@ -70,18 +62,12 @@ kapt {
     correctErrorTypes = true
 
     arguments {
-        arg(
-            "room.schemaLocation",
-            "$projectDir/schemas"
-        )
+        arg("room.schemaLocation", "$projectDir/schemas")
     }
 }
 
 dependencies {
-
-    // FIX: Compose BOM compatible with AGP 8.13 / SDK 36
-    val composeBom =
-        platform("androidx.compose:compose-bom:2026.04.01")
+    val composeBom = platform("androidx.compose:compose-bom:2026.04.01")
 
     implementation(composeBom)
     androidTestImplementation(composeBom)
@@ -90,14 +76,9 @@ dependencies {
     implementation("androidx.core:core-ktx:1.17.0")
     implementation("androidx.activity:activity-compose:1.13.0")
     implementation("androidx.appcompat:appcompat:1.7.1")
-
-    implementation(
-        "androidx.lifecycle:lifecycle-runtime-ktx:2.10.0"
-    )
-
-    implementation(
-        "androidx.lifecycle:lifecycle-runtime-compose:2.10.0"
-    )
+    implementation("androidx.lifecycle:lifecycle-runtime-ktx:2.10.0")
+    implementation("androidx.lifecycle:lifecycle-runtime-compose:2.10.0")
+    implementation("androidx.lifecycle:lifecycle-viewmodel-compose:2.10.0")
 
     // Jetpack Compose
     implementation("androidx.compose.ui:ui")
@@ -107,46 +88,22 @@ dependencies {
     implementation("androidx.compose.material3:material3")
     implementation("androidx.compose.material:material-icons-extended")
 
-    debugImplementation(
-        "androidx.compose.ui:ui-tooling"
-    )
+    debugImplementation("androidx.compose.ui:ui-tooling")
 
-    // Media3 Player
-    implementation("androidx.media3:media3-exoplayer:1.11.1")
-    implementation("androidx.media3:media3-ui:1.11.1")
-    implementation("androidx.media3:media3-session:1.11.1")
-
-    // Room Database
+    // Room: local saved-game library
     implementation("androidx.room:room-runtime:2.8.5")
     implementation("androidx.room:room-ktx:2.8.5")
     kapt("androidx.room:room-compiler:2.8.5")
 
-    // DataStore
-    implementation(
-        "androidx.datastore:datastore-preferences:1.3.0"
-    )
+    // Preferences DataStore: settings
+    implementation("androidx.datastore:datastore-preferences:1.3.0")
 
-    // Coil Image Loading
-    implementation("io.coil-kt.coil3:coil-compose:3.3.0")
-    implementation("io.coil-kt.coil3:coil-network-okhttp:3.3.0")
-
-    // Unit Tests
+    // Unit tests
     testImplementation("junit:junit:4.13.2")
 
-    // Instrumentation Tests
-    androidTestImplementation(
-        "androidx.test.ext:junit:1.3.0"
-    )
-
-    androidTestImplementation(
-        "androidx.test.espresso:espresso-core:3.7.0"
-    )
-
-    androidTestImplementation(
-        "androidx.compose.ui:ui-test-junit4"
-    )
-
-    debugImplementation(
-        "androidx.compose.ui:ui-test-manifest"
-    )
+    // Instrumentation tests
+    androidTestImplementation("androidx.test.ext:junit:1.3.0")
+    androidTestImplementation("androidx.test.espresso:espresso-core:3.7.0")
+    androidTestImplementation("androidx.compose.ui:ui-test-junit4")
+    debugImplementation("androidx.compose.ui:ui-test-manifest")
 }

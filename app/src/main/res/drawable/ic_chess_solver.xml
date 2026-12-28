@@ -1,0 +1,27 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <!-- Rounded dark tile -->
+    <path
+        android:fillColor="#131210"
+        android:pathData="M20,0 H88 A20,20 0 0 1 108,20 V88 A20,20 0 0 1 88,108 H20 A20,20 0 0 1 0,88 V20 A20,20 0 0 1 20,0 Z" />
+    <!-- Board motif -->
+    <path
+        android:fillColor="#1F1D18"
+        android:pathData="M18,18 H36 V36 H18 Z M54,18 H72 V36 H54 Z M18,54 H36 V72 H18 Z M54,54 H72 V72 H54 Z" />
+    <!-- Pawn silhouette in brass -->
+    <path
+        android:fillColor="#E0B25C"
+        android:pathData="M54,20 A13,13 0 1 0 54,46 A13,13 0 1 0 54,20 Z" />
+    <path
+        android:fillColor="#E0B25C"
+        android:pathData="M41,48 A4,4 0 0 1 45,44 H63 A4,4 0 0 1 67,48 V54 H41 Z" />
+    <path
+        android:fillColor="#E0B25C"
+        android:pathData="M46,54 H62 L68,82 H40 Z" />
+    <path
+        android:fillColor="#E0B25C"
+        android:pathData="M34,82 H74 A5,5 0 0 1 79,87 V91 H29 V87 A5,5 0 0 1 34,82 Z" />
+</vector>
