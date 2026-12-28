@@ -1,44 +1,74 @@
-CINEMA TV — BUILD / VALIDATION REPORT
-====================================
+ChessSolver — BUILD / VALIDATION REPORT
+=======================================
 
 Artifact
 --------
-Android Studio source project: CINEMA-TV-Android-Studio/
-Application ID: com.cinematv.app
+Android Studio source project: ChessSolver
+Namespace / application ID: com.chesssolver.app (debug suffix: .debug)
 Min Android version: Android 8.0 (API 26)
 Target / compile SDK: 36
+Gradle 8.13, Android Gradle Plugin 8.13.0, Kotlin 2.3.0, Compose BOM 2026.04.01
+JDK: 17+ required, built with JDK 21
 
-Source-level checks completed
-------------------------------
-PASS  7 XML files parse successfully.
-PASS  English, French and Arabic string resources each contain the same 52 keys.
-PASS  All 50 app R.string references resolve to a declared string resource.
-PASS  Android manifest disables cleartext traffic.
-PASS  Declared permissions are limited to INTERNET and the MediaSession foreground-service permissions.
-PASS  gradlew shell script passes sh -n.
-PASS  Required Android Studio project files are present.
-PASS  Standalone Kotlin smoke test of LicensePolicy accepts the chosen public-domain/CC BY/CC BY-SA entries and rejects missing/restrictive/unknown licences.
+Checks executed in this environment
+-----------------------------------
+PASS  gradle :app:testDebugUnitTest  (BUILD SUCCESSFUL)
+      26 unit tests, 0 failures, 0 errors, 0 skipped:
+        - ChessRulesTest  (14 tests): perft counts for the start position
+          (20 / 400 / 8902), Kiwipete (48 / 2039), en passant position
+          (14 / 191), FEN round trip and validation, castling, en passant
+          capture, promotion, checkmate/stalemate, SAN disambiguation,
+          undo/redo/branch truncation, PGN round trip, PGN comments,
+          variations and NAGs, illegal PGN handling.
+        - EngineTest (12 tests): evaluation symmetry and material, mate-in-one
+          detection for training positions, knight fork search, candidate
+          legality, stalemate position, opening book, evaluation text
+          formatting, move explanation facts, UCI text parsing, game review
+          classification of a Scholar's mate game.
+PASS  gradle :app:assembleDebug  (BUILD SUCCESSFUL)
+      Kotlin/Java compilation, kapt (Room), resource processing and manifest
+      merging, DEX and APK packaging all completed without errors.
+      Build output: app/build/outputs/apk/debug/app-debug.apk (about 21 MB).
+      This file is a local, git-ignored build artifact made only to verify the
+      project. It is NOT part of the deliverable and is NOT distributed.
+PASS  All 188 R.string references in Kotlin source resolve to declared
+      resources. English, French and Arabic string files each contain the
+      same 189 keys.
+PASS  Manifest declares no permissions; no internet, playback service or
+      cleartext traffic configuration remains.
+PASS  No remaining CINEMA TV, TVmaze, Internet Archive, Media3, Coil or
+      playback code references in app source or resources. The old name is
+      mentioned only in LICENSE (preserved copyright), README (project
+      history) and this report.
+PASS  Gradle wrapper bootstrap scripts updated to the chesssolver-bootstrap
+      directory. The official Gradle Wrapper JAR is not included (same
+      approach as the original repository).
 
-Not run / not verified in this environment
-------------------------------------------
-NOT RUN  Gradle sync, because Gradle is not installed and network access is unavailable.
-NOT RUN  Kotlin/Android compilation, because the Android SDK and AndroidX/Gradle dependency classpaths are unavailable.
-NOT RUN  JUnit, Android instrumentation tests, Android Lint, debug/release APK assembly or device/emulator playback tests.
-NOT CREATED  APK or AAB. No installable binary is included.
-NOT INCLUDED  Official gradle-wrapper.jar. The project includes custom Gradle 8.13 bootstrap scripts; these are not the official wrapper implementation.
-NOT AVAILABLE  Arena AI workspace Download Project UI/action. This ZIP is the available export from the current environment.
+Not verified in this environment
+--------------------------------
+NOT RUN  App launch and user-interface flows on an emulator or physical
+         device. No emulator, display or device is available here, so board
+         tap handling, promotion dialog, engine screens, game review screen,
+         clipboard copy, Room saved games, DataStore settings, saved language
+         switching and the launcher icon rendering were not observed at
+         runtime.
+NOT RUN  Release build (minify/R8), Android Lint and instrumentation tests
+         (no instrumentation tests are written).
+NOT EXECUTED  The included gradlew / gradlew.bat bootstrap scripts. The
+         verification used a locally installed Gradle 8.13 distribution.
 
-Integration status
-------------------
-- TVmaze: public series metadata/search/episode listings are implemented; these are not playable media streams.
-- Internet Archive: conservative metadata licence filtering, MP4 discovery and network response checks are implemented. Uploader-supplied rights metadata is not independently verified and is not a legal guarantee.
-- TMDB: not connected; no credential or secured developer backend was supplied.
-- JustWatch/provider availability: not connected; no partner contract/token was supplied, so no provider offers or Tunisian availability are fabricated.
-- Favorites, local playback progress, settings, language resources and Media3 playback service are implemented in source but are not runtime-tested in this environment.
-- Dedicated Android TV 10-foot interface and focus-path testing remain unfinished; the current responsive Compose UI is registered for Leanback launch and provides focusable controls.
+Environment used for verification
+---------------------------------
+Linux workspace without root. Downloaded to the user home directory (outside
+the repository): Temurin JDK 21, Gradle 8.13, Android SDK command-line tools
+with Platform 36, Build-Tools 36.0.0 and Platform-Tools. A git-ignored
+local.properties file pointed Gradle to the SDK. Nothing in the repository
+depends on those local paths.
 
 Build environment limitation
 ----------------------------
-This environment has Java 21, but no Android SDK, no installed Gradle, no cached Android Gradle Plugin/dependency artifacts, and no working network route to download them. The source project therefore could not be compiled or packaged into an APK here. The included gradlew / gradlew.bat bootstrap scripts use a local Gradle 8.13 installation if available, or attempt to download Gradle 8.13 when run on a connected build machine.
-
-This report intentionally distinguishes static source checks from a successful Android build. Do not treat this archive as a tested or installable release until Gradle compilation, lint, tests and device playback have been completed.
+No Android device or emulator was available, so the result is verified at the
+level of compilation, unit tests and debug APK packaging only. Runtime
+behaviour of the Compose interface is not runtime tested here. The project
+can be opened in Android Studio, synchronised and run on a device or
+emulator with API 26 or newer.
